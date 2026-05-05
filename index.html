@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Wikiwiki is a premium sparkling juice beverage in Pink Guava, Watermelon, Peach, and Pineapple."
+    >
+    <title>Wikiwiki Sparkling Juice Beverage</title>
+    <link rel="preload" href="site-assets/can-lineup-tight.jpg" as="image">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Wikiwiki home">
+        <span class="brand-mark">W</span>
+        <span class="brand-text">Wikiwiki</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#flavors">Flavors</a>
+        <a href="#pour">The Pour</a>
+        <a href="#stockists">Stockists</a>
+      </nav>
+      <a class="header-cta" href="#stockists">Chill a case</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Sparkling juice beverage</p>
+          <h1 id="hero-title">
+            <span>Fresh fruit,</span>
+            <span>fine fizz,</span>
+            <span>gone fast.</span>
+          </h1>
+          <p class="hero-lede">
+            Wikiwiki is a bright, premium sparkling juice beverage made for the
+            first ice-cold sip of the day.
+          </p>
+          <div class="hero-actions" aria-label="Hero actions">
+            <a class="button primary" href="#flavors">Explore the flavors</a>
+            <a class="button secondary" href="#pour">Serve it cold</a>
+          </div>
+          <dl class="hero-notes" aria-label="Product highlights">
+            <div>
+              <dt>330 ml</dt>
+              <dd>Sleek cans</dd>
+            </div>
+            <div>
+              <dt>4</dt>
+              <dd>Fruit flavors</dd>
+            </div>
+            <div>
+              <dt>Fine</dt>
+              <dd>Sparkling lift</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-product" aria-label="Wikiwiki flavor lineup">
+          <img
+            src="site-assets/can-lineup-tight.jpg"
+            alt="Four Wikiwiki sparkling juice cans in Pink Guava, Watermelon, Peach, and Pineapple."
+          >
+        </figure>
+
+        <div class="bubble-stream" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="flavor-ticker" aria-label="Available flavors">
+        <div class="ticker-track">
+          <span>Pink Guava</span>
+          <span>Watermelon</span>
+          <span>Peach</span>
+          <span>Pineapple</span>
+          <span>Pink Guava</span>
+          <span>Watermelon</span>
+          <span>Peach</span>
+          <span>Pineapple</span>
+        </div>
+      </section>
+
+      <section class="section flavors" id="flavors" aria-labelledby="flavors-title">
+        <div class="section-heading">
+          <p class="eyebrow">The cold shelf lineup</p>
+          <h2 id="flavors-title">Four flavors with serious cooler appeal.</h2>
+          <p>
+            Built around juicy color, crisp carbonation, and a can design that
+            looks clean enough for the best restaurants and beach coolers alike.
+          </p>
+        </div>
+
+        <div class="flavor-layout">
+          <div class="flavor-stage" aria-live="polite">
+            <p class="stage-label">Now pouring</p>
+            <h3 data-active-name>Watermelon</h3>
+            <p data-active-copy>
+              Deep green snap, ripe red fruit, and a clean sparkling finish.
+            </p>
+            <div class="stage-swatches" aria-hidden="true">
+              <span class="swatch guava"></span>
+              <span class="swatch watermelon active"></span>
+              <span class="swatch peach"></span>
+              <span class="swatch pineapple"></span>
+            </div>
+          </div>
+
+          <div class="flavor-grid" role="list">
+            <article
+              class="flavor-card"
+              role="listitem"
+              style="--flavor: #a8aa2b; --position: 8% center;"
+            >
+              <button
+                class="flavor-button"
+                type="button"
+                data-flavor="Pink Guava"
+                data-copy="Pink guava hits first with lush tropical fruit, then tight bubbles keep the finish clean."
+                data-color="#a8aa2b"
+              >
+                <span class="can-crop" aria-hidden="true">
+                  <img src="site-assets/can-guava.jpg" alt="">
+                </span>
+                <span class="flavor-meta">
+                  <span class="flavor-name">Pink Guava</span>
+                  <span class="flavor-note">Tropical, silky, bright</span>
+                </span>
+              </button>
+            </article>
+
+            <article
+              class="flavor-card is-active"
+              role="listitem"
+              style="--flavor: #135c36; --position: 42% center;"
+            >
+              <button
+                class="flavor-button"
+                type="button"
+                data-flavor="Watermelon"
+                data-copy="Deep green snap, ripe red fruit, and a clean sparkling finish."
+                data-color="#135c36"
+              >
+                <span class="can-crop" aria-hidden="true">
+                  <img src="site-assets/can-watermelon.jpg" alt="">
+                </span>
+                <span class="flavor-meta">
+                  <span class="flavor-name">Watermelon</span>
+                  <span class="flavor-note">Juicy, crisp, cooling</span>
+                </span>
+              </button>
+            </article>
+
+            <article
+              class="flavor-card"
+              role="listitem"
+              style="--flavor: #bd2d45; --position: 71% center;"
+            >
+              <button
+                class="flavor-button"
+                type="button"
+                data-flavor="Peach"
+                data-copy="A soft peach opening with a sharp sparkling edge, made for hot afternoons."
+                data-color="#bd2d45"
+              >
+                <span class="can-crop" aria-hidden="true">
+                  <img src="site-assets/can-peach.jpg" alt="">
+                </span>
+                <span class="flavor-meta">
+                  <span class="flavor-name">Peach</span>
+                  <span class="flavor-note">Velvety, sunny, clean</span>
+                </span>
+              </button>
+            </article>
+
+            <article
+              class="flavor-card"
+              role="listitem"
+              style="--flavor: #d28420; --position: 95% center;"
+            >
+              <button
+                class="flavor-button"
+                type="button"
+                data-flavor="Pineapple"
+                data-copy="Golden pineapple rides a lively sparkle with a bright, cold-club finish."
+                data-color="#d28420"
+              >
+                <span class="can-crop" aria-hidden="true">
+                  <img src="site-assets/can-pineapple.jpg" alt="">
+                </span>
+                <span class="flavor-meta">
+                  <span class="flavor-name">Pineapple</span>
+                  <span class="flavor-note">Golden, zesty, lively</span>
+                </span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pour" id="pour" aria-labelledby="pour-title">
+        <div class="pour-media" aria-hidden="true">
+          <img
+            src="site-assets/wikiwiki-brand-pattern.jpg"
+            alt=""
+          >
+        </div>
+        <div class="pour-copy">
+          <p class="eyebrow">Serve ice cold</p>
+          <h2 id="pour-title">The snap of a fresh can, the lift of a perfect pour.</h2>
+          <p>
+            Wikiwiki is designed to feel instantly chilled: clean white cans,
+            vivid flavor bands, and carbonation that makes fruit taste brighter.
+          </p>
+        </div>
+        <div class="pour-points" aria-label="Serving details">
+          <div>
+            <span>01</span>
+            <p>Pull from the coldest part of the cooler.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <p>Crack, pour over clear ice, and let the bubbles rise.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <p>Pair with beach food, late brunch, or a clean afternoon reset.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section moments" aria-labelledby="moments-title">
+        <div class="section-heading">
+          <p class="eyebrow">Built for the moment</p>
+          <h2 id="moments-title">A premium can for everyday escapes.</h2>
+        </div>
+        <div class="moment-grid">
+          <article>
+            <h3>Lunch hour lift</h3>
+            <p>
+              Crisp fruit and fine fizz when water feels too quiet and soda
+              feels too heavy.
+            </p>
+          </article>
+          <article>
+            <h3>Poolside cooler</h3>
+            <p>
+              Four colors that look sharp in ice and make every flavor easy to
+              spot.
+            </p>
+          </article>
+          <article>
+            <h3>Table ready</h3>
+            <p>
+              Minimal white cans, black caps, and polished fruit cues for a
+              clean on-table look.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stockists" id="stockists" aria-labelledby="stockists-title">
+        <div class="stockists-copy">
+          <p class="eyebrow">Bring the fizz</p>
+          <h2 id="stockists-title">Make the next cooler Wikiwiki.</h2>
+          <p>
+            Register interest for launch drops, retail sampling, and first cases.
+          </p>
+        </div>
+        <form class="signup-form" data-signup>
+          <label for="email">Email</label>
+          <div class="signup-row">
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <button class="button primary" type="submit">Join the chill list</button>
+          </div>
+          <p class="form-message" data-form-message role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Wikiwiki Sparkling Juice Beverage</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

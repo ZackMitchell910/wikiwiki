@@ -1,0 +1,16 @@
+# Local source exports kept outside the deployed site
+can lineup.jpg
+Wikiwiki Sparkling juice beverage-ID-01/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Common build/runtime folders if the site later gets tooling
+node_modules/
+dist/
+build/
+.vercel/
+.env
+.env.*
