@@ -8,6 +8,7 @@
       content="Wikiwiki is a premium sparkling juice beverage in Pink Guava, Watermelon, Peach, and Pineapple."
     >
     <title>Wikiwiki Sparkling Juice Beverage</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preload" href="site-assets/campaign-ice-hero.jpg" as="image">
     <link rel="preload" href="site-assets/can-lineup-tight.jpg" as="image">
     <link rel="stylesheet" href="styles.css">
@@ -33,6 +34,9 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
           <img src="site-assets/campaign-ice-hero.jpg" alt="">
+        </div>
+        <div class="hero-webgl-stage" data-webgl-stage aria-hidden="true">
+          <canvas class="hero-webgl-canvas" data-webgl-canvas></canvas>
         </div>
 
         <div class="hero-copy">
@@ -372,5 +376,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="webgl-scene.js"></script>
   </body>
 </html>
