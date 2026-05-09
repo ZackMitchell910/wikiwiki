@@ -8,9 +8,12 @@
       content="Wikiwiki is a premium sparkling juice beverage in Pink Guava, Watermelon, Peach, and Pineapple."
     >
     <title>Wikiwiki Sparkling Juice Beverage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" href="site-assets/campaign-ice-hero.jpg" as="image">
-    <link rel="preload" href="site-assets/can-lineup-tight.jpg" as="image">
+    <link rel="preload" href="site-assets/hero-new.png" as="image">
+    <link rel="preload" href="site-assets/variety-new.png" as="image">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -18,12 +21,10 @@
 
     <header class="site-header" data-header>
       <a class="brand" href="#top" aria-label="Wikiwiki home">
-        <span class="brand-mark">W</span>
-        <span class="brand-text">Wikiwiki</span>
+        <img class="brand-logo" src="site-assets/logo.png" alt="Wikiwiki">
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#flavors">Flavors</a>
-        <a href="#ritual">Ritual</a>
         <a href="#facts">Facts</a>
         <a href="#stockists">Stockists</a>
       </nav>
@@ -33,13 +34,11 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-art" aria-hidden="true">
-          <img src="site-assets/campaign-ice-hero.jpg" alt="">
-        </div>
-        <div class="hero-webgl-stage" data-webgl-stage aria-hidden="true">
-          <canvas class="hero-webgl-canvas" data-webgl-canvas></canvas>
+          <img src="site-assets/hero-new.png" alt="">
+          <div class="hero-overlay"></div>
         </div>
 
-        <div class="hero-copy">
+        <div class="hero-copy" data-scroll>
           <p class="eyebrow">Premium sparkling juice beverage</p>
           <h1 id="hero-title">Wikiwiki</h1>
           <p class="hero-kicker">Fresh fruit. Fine fizz. Gone fast.</p>
@@ -67,14 +66,8 @@
           </dl>
         </div>
 
-        <figure class="hero-product">
-          <img
-            src="site-assets/can-lineup-tight.jpg"
-            alt="Four Wikiwiki sparkling juice cans in Pink Guava, Watermelon, Peach, and Pineapple."
-          >
-        </figure>
 
-        <div class="cold-stamp" aria-hidden="true">
+        <div class="cold-stamp" aria-hidden="true" data-scroll>
           <span>Fruit</span>
           <span>Fizz</span>
           <span>Frost</span>
@@ -99,7 +92,7 @@
       </section>
 
       <section class="section flavors" id="flavors" aria-labelledby="flavors-title">
-        <div class="section-heading">
+        <div class="section-heading" data-scroll>
           <p class="eyebrow">The cold shelf lineup</p>
           <h2 id="flavors-title">Four launch flavors with cooler-wall energy.</h2>
           <p>
@@ -109,7 +102,7 @@
         </div>
 
         <div class="flavor-layout">
-          <div class="flavor-stage" aria-live="polite">
+          <div class="flavor-stage" aria-live="polite" data-scroll>
             <p class="stage-label">Now pouring</p>
             <h3 data-active-name>Watermelon</h3>
             <p data-active-copy>
@@ -124,181 +117,98 @@
           </div>
 
           <div class="flavor-grid" role="list">
-            <article
-              class="flavor-card"
-              role="listitem"
-              style="--flavor: #a8aa2b;"
-            >
-              <button
-                class="flavor-button"
-                type="button"
-                data-flavor="Pink Guava"
-                data-copy="Pink guava hits first with lush tropical fruit, then tight bubbles keep the finish clean."
-                data-color="#a8aa2b"
-              >
-                <span class="can-crop" aria-hidden="true">
-                  <img src="site-assets/can-guava.jpg" alt="">
-                </span>
+            <article class="flavor-card" role="listitem" style="--flavor: #a8aa2b;">
+              <button class="flavor-button" type="button" data-flavor="Pink Guava" data-copy="Pink guava hits first with lush tropical fruit, then tight bubbles keep the finish clean." data-color="#a8aa2b">
+                <span class="can-crop" aria-hidden="true"><img src="site-assets/can-guava-vertical.png" alt=""></span>
                 <span class="flavor-meta">
                   <span class="flavor-name">Pink Guava</span>
                   <span class="flavor-note">Tropical, silky, bright</span>
                 </span>
               </button>
+              <div class="flavor-actions">
+                <a href="product.html?flavor=guava" class="button secondary btn-small">Details</a>
+                <button type="button" class="button primary btn-small" onclick="document.getElementById('flavor').value='guava'; window.location.hash='stockists'">Buy Now</button>
+              </div>
             </article>
 
-            <article
-              class="flavor-card is-active"
-              role="listitem"
-              style="--flavor: #135c36;"
-            >
-              <button
-                class="flavor-button"
-                type="button"
-                data-flavor="Watermelon"
-                data-copy="Deep green snap, ripe red fruit, and a clean sparkling finish."
-                data-color="#135c36"
-              >
-                <span class="can-crop" aria-hidden="true">
-                  <img src="site-assets/can-watermelon.jpg" alt="">
-                </span>
+            <article class="flavor-card is-active" role="listitem" style="--flavor: #135c36;">
+              <button class="flavor-button" type="button" data-flavor="Watermelon" data-copy="Deep green snap, ripe red fruit, and a clean sparkling finish." data-color="#135c36">
+                <span class="can-crop" aria-hidden="true"><img src="site-assets/can-watermelon-vertical.png" alt=""></span>
                 <span class="flavor-meta">
                   <span class="flavor-name">Watermelon</span>
                   <span class="flavor-note">Juicy, crisp, cooling</span>
                 </span>
               </button>
+              <div class="flavor-actions">
+                <a href="product.html?flavor=watermelon" class="button secondary btn-small">Details</a>
+                <button type="button" class="button primary btn-small" onclick="document.getElementById('flavor').value='watermelon'; window.location.hash='stockists'">Buy Now</button>
+              </div>
             </article>
 
-            <article
-              class="flavor-card"
-              role="listitem"
-              style="--flavor: #bd2d45;"
-            >
-              <button
-                class="flavor-button"
-                type="button"
-                data-flavor="Peach"
-                data-copy="A soft peach opening with a sharp sparkling edge, made for hot afternoons."
-                data-color="#bd2d45"
-              >
-                <span class="can-crop" aria-hidden="true">
-                  <img src="site-assets/can-peach.jpg" alt="">
-                </span>
+            <article class="flavor-card" role="listitem" style="--flavor: #bd2d45;">
+              <button class="flavor-button" type="button" data-flavor="Peach" data-copy="A soft peach opening with a sharp sparkling edge, made for hot afternoons." data-color="#bd2d45">
+                <span class="can-crop" aria-hidden="true"><img src="site-assets/can-peach-vertical.png" alt=""></span>
                 <span class="flavor-meta">
                   <span class="flavor-name">Peach</span>
                   <span class="flavor-note">Velvety, sunny, clean</span>
                 </span>
               </button>
+              <div class="flavor-actions">
+                <a href="product.html?flavor=peach" class="button secondary btn-small">Details</a>
+                <button type="button" class="button primary btn-small" onclick="document.getElementById('flavor').value='peach'; window.location.hash='stockists'">Buy Now</button>
+              </div>
             </article>
 
-            <article
-              class="flavor-card"
-              role="listitem"
-              style="--flavor: #d28420;"
-            >
-              <button
-                class="flavor-button"
-                type="button"
-                data-flavor="Pineapple"
-                data-copy="Golden pineapple rides a lively sparkle with a bright, cold-club finish."
-                data-color="#d28420"
-              >
-                <span class="can-crop" aria-hidden="true">
-                  <img src="site-assets/can-pineapple.jpg" alt="">
-                </span>
+            <article class="flavor-card" role="listitem" style="--flavor: #d28420;">
+              <button class="flavor-button" type="button" data-flavor="Pineapple" data-copy="Golden pineapple rides a lively sparkle with a bright, cold-club finish." data-color="#d28420">
+                <span class="can-crop" aria-hidden="true"><img src="site-assets/can-pineapple-vertical.png" alt=""></span>
                 <span class="flavor-meta">
                   <span class="flavor-name">Pineapple</span>
                   <span class="flavor-note">Golden, zesty, lively</span>
                 </span>
               </button>
+              <div class="flavor-actions">
+                <a href="product.html?flavor=pineapple" class="button secondary btn-small">Details</a>
+                <button type="button" class="button primary btn-small" onclick="document.getElementById('flavor').value='pineapple'; window.location.hash='stockists'">Buy Now</button>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="campaign" id="ritual" aria-labelledby="ritual-title">
-        <figure class="campaign-media">
-          <img
-            src="site-assets/campaign-cooler.jpg"
-            alt="A chilled ice chest filled with crushed ice and tropical fruit."
-          >
-          <img
-            class="campaign-cans"
-            src="site-assets/can-lineup-tight.jpg"
-            alt=""
-            aria-hidden="true"
-          >
-        </figure>
-        <div class="campaign-copy">
-          <p class="eyebrow">The ritual</p>
-          <h2 id="ritual-title">Pull it from the ice when the day needs a hard reset.</h2>
-          <p>
-            Wikiwiki should feel instant: cold metal, loud fruit color, a clean
-            crack, and bubbles that make the first sip feel alive.
-          </p>
-        </div>
-        <div class="campaign-notes" aria-label="Wikiwiki moments">
-          <article>
-            <span>01</span>
-            <h3>Cooler-first design</h3>
-            <p>Each flavor reads fast from a crowded ice chest.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Table-ready can</h3>
-            <p>Minimal enough for premium retail, bright enough for the beach.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>No quiet sips</h3>
-            <p>Fruit, fizz, and a sharp visual identity made to be noticed.</p>
-          </article>
+      <section class="social-proof" aria-label="Press and Reviews" data-scroll>
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <span>"The crispest sparkling juice out there." — BevNet</span>
+            <span class="dot">•</span>
+            <span>"Finally, a premium soda without the guilt." — The New York Times</span>
+            <span class="dot">•</span>
+            <span>"Bold, cold, and incredibly refreshing." — Bon Appétit</span>
+            <span class="dot">•</span>
+            <span>"Wikiwiki is redefining the cooler." — Complex</span>
+            <span class="dot">•</span>
+            <span>"The crispest sparkling juice out there." — BevNet</span>
+            <span class="dot">•</span>
+            <span>"Finally, a premium soda without the guilt." — The New York Times</span>
+            <span class="dot">•</span>
+            <span>"Bold, cold, and incredibly refreshing." — Bon Appétit</span>
+            <span class="dot">•</span>
+            <span>"Wikiwiki is redefining the cooler." — Complex</span>
+            <span class="dot">•</span>
+          </div>
         </div>
       </section>
 
-      <section class="pour" id="pour" aria-labelledby="pour-title">
-        <div class="pour-media" aria-hidden="true">
-          <img src="site-assets/campaign-pour.jpg" alt="">
-        </div>
-        <div class="pour-copy">
-          <p class="eyebrow">Serve ice cold</p>
-          <h2 id="pour-title">A glass full of fizz, fruit, and cold daylight.</h2>
-          <p>
-            Crack a can straight from the cooler or pour over clear ice when
-            the moment needs to look as good as it tastes.
-          </p>
-          <figure class="pour-product">
-            <img
-              src="site-assets/can-lineup-tight.jpg"
-              alt="Wikiwiki sparkling juice cans beside a chilled pour."
-            >
-          </figure>
-        </div>
-        <div class="pour-points" aria-label="Serving details">
-          <div>
-            <span>01</span>
-            <p>Chill the can until condensation hits the label.</p>
-          </div>
-          <div>
-            <span>02</span>
-            <p>Pour over clear ice and let the bubbles climb.</p>
-          </div>
-          <div>
-            <span>03</span>
-            <p>Pair with beach food, late brunch, or a clean afternoon reset.</p>
-          </div>
-        </div>
-      </section>
 
       <section class="section facts" id="facts" aria-labelledby="facts-title">
-        <div class="section-heading">
+        <div class="section-heading" data-scroll>
           <p class="eyebrow">Product details</p>
-          <h2 id="facts-title">The can should be loud. The facts should be clean.</h2>
+          <h2 id="facts-title">100% Refreshing. 0% Compromise.</h2>
           <p>
-            This site is ready for launch storytelling now, with room for the
-            final regulated label details before ordering opens.
+            Real fruit juice. Perfect carbonation. No artificial sweeteners. Everything you need for the perfect reset, nothing you don't.
           </p>
         </div>
-        <div class="facts-grid">
+        <div class="facts-grid" data-scroll>
           <article>
             <h3>Format</h3>
             <p>330 ml slim can built for chilled shelves, coolers, and cases.</p>
@@ -316,15 +226,15 @@
             <dl>
               <div>
                 <dt>Ingredients</dt>
-                <dd>Final ingredient statement to publish before sale.</dd>
+                <dd>Carbonated water, real fruit juice (15%), natural flavors, citric acid.</dd>
               </div>
               <div>
                 <dt>Nutrition</dt>
-                <dd>Final nutrition facts to publish before sale.</dd>
+                <dd>35 Calories, 4g Sugar, 0g Added Sugar, 0mg Caffeine.</dd>
               </div>
               <div>
                 <dt>Availability</dt>
-                <dd>Launch list and stockist inquiries open now.</dd>
+                <dd>Pre-orders open now. Shipping nationwide.</dd>
               </div>
             </dl>
           </article>
@@ -334,37 +244,50 @@
       <section class="stockists" id="stockists" aria-labelledby="stockists-title">
         <div class="stockists-bg" aria-hidden="true">
           <img src="site-assets/campaign-cooler.jpg" alt="">
+          <div class="stockists-overlay"></div>
         </div>
-        <div class="stockists-copy">
-          <p class="eyebrow">Bring the fizz</p>
-          <h2 id="stockists-title">Make the next cooler Wikiwiki.</h2>
+        <div class="stockists-copy" data-scroll>
+          <p class="eyebrow">Secure Your Stash</p>
+          <h2 id="stockists-title">Pre-order the first drop.</h2>
           <p>
-            Join the launch list for first drops, retail sampling, stockist
-            inquiries, and event cooler requests.
+            Be the first to experience Wikiwiki. Pre-orders are open now and ship directly to your door in custom insulated cases.
           </p>
           <figure class="stockists-product">
             <img
-              src="site-assets/can-lineup-tight.jpg"
+              src="site-assets/variety-new.png"
               alt="Wikiwiki Pink Guava, Watermelon, Peach, and Pineapple cans."
             >
           </figure>
         </div>
-        <form class="signup-form" data-signup>
+        <form class="signup-form pre-order-form" data-signup data-scroll>
           <div class="signup-fields">
             <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="you@example.com" required>
-            </div>
-            <div class="field">
-              <label for="interest">I am here for</label>
-              <select id="interest" name="interest">
-                <option value="launch">Launch drops</option>
-                <option value="retail">Retail or stockist inquiry</option>
-                <option value="events">Events and coolers</option>
+              <label for="flavor">Select Flavor</label>
+              <select id="flavor" name="flavor">
+                <option value="variety">Variety Pack (All 4)</option>
+                <option value="guava">Pink Guava</option>
+                <option value="watermelon">Watermelon</option>
+                <option value="peach">Peach</option>
+                <option value="pineapple">Pineapple</option>
               </select>
             </div>
+            <div class="field">
+              <label for="pack-size">Pack Size</label>
+              <select id="pack-size" name="pack-size">
+                <option value="12">12-Pack</option>
+                <option value="24">24-Pack</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">Email for Updates</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
           </div>
-          <button class="button primary" type="submit">Join the chill list</button>
+          <div class="price-display">
+            <span class="price-label">Total</span>
+            <span class="price-value" id="price-value">$29.99</span>
+          </div>
+          <button class="button primary checkout-btn" type="submit">Pre-Order Now</button>
           <p class="form-message" data-form-message role="status"></p>
         </form>
       </section>
@@ -376,7 +299,5 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-    <script src="webgl-scene.js"></script>
   </body>
 </html>

@@ -71,17 +71,66 @@ window.addEventListener("hashchange", scrollToHashTarget);
 syncHeader();
 scrollToHashTarget();
 
+const packSizeSelect = document.getElementById("pack-size");
+const priceValue = document.getElementById("price-value");
+
+if (packSizeSelect && priceValue) {
+  packSizeSelect.addEventListener("change", (e) => {
+    if (e.target.value === "24") {
+      priceValue.textContent = "$54.99";
+    } else {
+      priceValue.textContent = "$29.99";
+    }
+  });
+}
+
 signupForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(signupForm);
   const email = String(formData.get("email") || "").trim();
-  const interest = String(formData.get("interest") || "launch");
+  const flavor = formData.get("flavor");
+  const packSize = formData.get("pack-size");
 
   if (!email) {
-    formMessage.textContent = "Add an email to join the list.";
+    formMessage.textContent = "Please enter an email to proceed.";
     return;
   }
 
-  formMessage.textContent = interestMessages[interest] || interestMessages.launch;
-  signupForm.reset();
+  const btn = signupForm.querySelector("button[type='submit']");
+  const originalText = btn.textContent;
+  btn.textContent = "Processing...";
+  btn.disabled = true;
+
+  // Simulate an API call / Redirect
+  setTimeout(() => {
+    formMessage.textContent = `Pre-order reserved for ${packSize}-Pack (${flavor}). Check your email for next steps!`;
+    btn.textContent = originalText;
+    btn.disabled = false;
+    signupForm.reset();
+    if (priceValue) priceValue.textContent = "$29.99";
+  }, 1200);
+});
+
+// Scroll Reveal Animation
+const scrollElements = document.querySelectorAll("[data-scroll]");
+
+const scrollObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        // Optional: unobserve if you only want it to animate once
+        // scrollObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    root: null,
+    rootMargin: "0px",
+    threshold: 0.1,
+  }
+);
+
+scrollElements.forEach((el) => {
+  scrollObserver.observe(el);
 });
