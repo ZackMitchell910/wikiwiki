@@ -1,186 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-product-page>
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wikiwiki | Product Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf0">
+    <meta name="description" content="Meet Wikiwiki sparkling juice: real fruit flavor, bright bubbles, and a clean finish.">
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="Wikiwiki Sparkling Juice">
+    <meta property="og:description" content="Real fruit flavor. Bright bubbles. Best served cold.">
+    <meta property="og:image" content="https://wikiwikijuice.com/site-assets/can-guava-new.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wikiwiki Sparkling Juice">
+    <meta name="twitter:description" content="Real fruit flavor. Bright bubbles. Best served cold.">
+    <meta name="twitter:image" content="https://wikiwikijuice.com/site-assets/can-guava-new.png">
+    <title>Wikiwiki | Flavor Details</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-      .product-page {
-        padding: 140px 30px 60px;
-        min-height: 100vh;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-      .product-gallery {
-        position: relative;
-        aspect-ratio: 4/5;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid var(--line);
-      }
-      .product-gallery img {
-        width: 80%;
-        height: 80%;
-        object-fit: contain;
-        filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
-        transition: transform 0.3s ease;
-      }
-      .product-gallery img:hover {
-        transform: scale(1.05);
-      }
-      .product-info h1 {
-        font-family: 'Outfit', sans-serif;
-        font-size: 3.5rem;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-        color: var(--active);
-      }
-      .product-info .subtitle {
-        font-size: 1.2rem;
-        color: rgba(255,255,255,0.7);
-        margin-bottom: 30px;
-      }
-      .product-info p {
-        font-size: 1.1rem;
-        line-height: 1.6;
-        margin-bottom: 40px;
-      }
-      .nutrition-facts {
-        background: rgba(0,0,0,0.3);
-        padding: 20px;
-        border-radius: 8px;
-        margin-bottom: 40px;
-        border: 1px solid var(--line);
-      }
-      .nutrition-facts h3 {
-        margin-top: 0;
-        font-family: 'Outfit', sans-serif;
-        text-transform: uppercase;
-        color: #ffc45b;
-      }
-      .nutrition-facts ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .nutrition-facts li {
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        padding-bottom: 5px;
-      }
-      
-      @media (max-width: 900px) {
-        .product-page {
-          grid-template-columns: 1fr;
-          padding-top: 120px;
-          gap: 40px;
-        }
-        .product-info h1 {
-          font-size: 2.5rem;
-        }
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement" role="note"><p><span>Now pouring</span> Four tropical flavors · Real juice · Bright bubbles</p></div>
+
     <header class="site-header" data-header>
       <a class="brand" href="index.html" aria-label="Wikiwiki home">
-        <img class="brand-logo" src="site-assets/logo.png" alt="Wikiwiki">
+        <img src="vinyl-kit/assets/wikiwiki-mark.svg" alt="" width="26" height="42">
+        <span class="brand-word">Wikiwiki</span><span class="brand-descriptor">Sparkling juice</span>
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html#flavors">Flavors</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="sr-only">Open navigation</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
+        <a href="index.html#flavors">Flavors</a><a href="index.html#why">Why Wikiwiki</a><a href="index.html#story">Our story</a><a class="nav-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="header-cta" href="index.html#stockists">Find the drop</a>
     </header>
 
     <main id="main">
-      <section class="product-page">
-        <div class="product-gallery">
-          <img id="product-img" src="site-assets/can-guava-new.png" alt="Wikiwiki Product">
-        </div>
-        <div class="product-info">
-          <h1 id="product-title">Pink Guava</h1>
-          <div class="subtitle" id="product-subtitle">Tropical, silky, bright</div>
-          <p id="product-desc">Pink guava hits first with lush tropical fruit, then tight bubbles keep the finish clean. Built for the first cold crack of the day.</p>
-          
-          <div class="nutrition-facts">
-            <h3>Nutrition Facts</h3>
-            <ul>
-              <li><span>Calories</span> <span>35</span></li>
-              <li><span>Total Sugars</span> <span>4g</span></li>
-              <li><span>Real Fruit Juice</span> <span>15%</span></li>
-              <li><span>Caffeine</span> <span>0mg</span></li>
-            </ul>
+      <section class="product-hero" aria-labelledby="product-title">
+        <div class="product-crumb shell"><a href="index.html#flavors">← All flavors</a><span data-product-count>Flavor 01 / 04</span></div>
+        <div class="product-layout shell">
+          <figure class="product-gallery" data-reveal>
+            <span class="product-seal">Best served<br>ice cold</span>
+            <img id="product-img" src="site-assets/can-guava-vertical.png" alt="A chilled Wikiwiki Pink Guava can.">
+          </figure>
+          <div class="product-info" data-reveal>
+            <p class="eyebrow" id="product-eyebrow">Flavor no. 01</p>
+            <h1 id="product-title">Pink<br>Guava</h1>
+            <p class="product-subtitle" id="product-subtitle">Tropical · silky · bright</p>
+            <p class="product-description" id="product-desc">Pink guava lands first with lush tropical fruit, then lively bubbles keep the finish bright and clean.</p>
+            <ul class="product-points" aria-label="Product highlights"><li>Made with real fruit juice</li><li>Lightly sparkling</li><li>No artificial flavors</li><li>330 ml slim can</li></ul>
+            <a class="button button-dark" href="#early-access">Save me a cold one <span aria-hidden="true">↗</span></a>
           </div>
+        </div>
+      </section>
 
-          <form class="signup-form pre-order-form" data-signup style="width: 100%;">
-            <input type="hidden" id="flavor" name="flavor" value="guava">
-            <div class="signup-fields">
-              <div class="field">
-                <label for="pack-size">Pack Size</label>
-                <select id="pack-size" name="pack-size">
-                  <option value="12">12-Pack</option>
-                  <option value="24">24-Pack</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="email">Email for Updates</label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" required>
-              </div>
-            </div>
-            <div class="price-display">
-              <span class="price-label">Total</span>
-              <span class="price-value" id="price-value">$29.99</span>
-            </div>
-            <button class="button primary checkout-btn" type="submit">Pre-Order Now</button>
-            <p class="form-message" data-form-message role="status"></p>
+      <section class="tasting-section section" aria-labelledby="tasting-title">
+        <div class="tasting-media" data-reveal><img id="product-scene" src="site-assets/can-guava-new.png" alt="Wikiwiki Pink Guava can with fresh guava and ice." loading="lazy"></div>
+        <div class="tasting-copy" data-reveal>
+          <p class="eyebrow">Tasting notes</p><h2 id="tasting-title">What’s it like?</h2>
+          <p id="product-long-desc">Juicy and aromatic without getting heavy. Pour it over ice, pair it with something spicy, or drink it straight from the can while the condensation does its thing.</p>
+          <div class="pairing-card"><span>Pairs well with</span><strong id="product-pairing">Poke, tacos, and long afternoons.</strong></div>
+        </div>
+      </section>
+
+      <section class="flavor-switcher section" aria-labelledby="switcher-title">
+        <div class="shell">
+          <div class="section-intro compact" data-reveal><p class="eyebrow">The whole lineup</p><h2 id="switcher-title">Try another flavor.</h2></div>
+          <nav class="flavor-links" aria-label="Choose another flavor">
+            <a class="flavor-link flavor-guava" href="product.html?flavor=guava"><span>01</span><strong>Pink Guava</strong><i>↗</i></a>
+            <a class="flavor-link flavor-watermelon" href="product.html?flavor=watermelon"><span>02</span><strong>Watermelon</strong><i>↗</i></a>
+            <a class="flavor-link flavor-peach" href="product.html?flavor=peach"><span>03</span><strong>Peach</strong><i>↗</i></a>
+            <a class="flavor-link flavor-pineapple" href="product.html?flavor=pineapple"><span>04</span><strong>Pineapple</strong><i>↗</i></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="early-access section" id="early-access" aria-labelledby="access-title">
+        <div class="access-card shell" data-reveal>
+          <div class="access-copy"><p class="eyebrow">First crack</p><h2 id="access-title">Be first in line for the next drop.</h2><p>Launch notes, restocks, and new flavors. Short, useful, and never fizzy spam.</p></div>
+          <form class="signup-form" data-signup>
+            <input type="hidden" name="flavor" id="selected-flavor" value="guava">
+            <label for="product-email">Email address</label>
+            <div class="email-row"><input id="product-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button button-dark" type="submit">Get early access <span aria-hidden="true">↗</span></button></div>
+            <label class="consent-row"><input name="consent" type="checkbox" required><span>I’m happy to get occasional launch and restock emails.</span></label>
+            <p class="form-message" data-form-message role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Wikiwiki Sparkling Juice Beverage</p>
-      <a href="index.html">Back to Home</a>
+      <div class="footer-brand"><img src="vinyl-kit/assets/wikiwiki-mark.svg" alt="" width="45" height="72"><p>Wikiwiki</p></div>
+      <p class="footer-line">Real juice. Real fruit. Fine fizz.</p>
+      <nav aria-label="Footer navigation"><a href="index.html#flavors">Flavors</a><a href="index.html#why">Why Wikiwiki</a><a href="#early-access">Early access</a><a href="#main">Back to top ↑</a></nav>
+      <p class="copyright">© <span data-year></span> Wikiwiki Sparkling Juice Beverage.</p>
     </footer>
-
-    <script src="script.js"></script>
-    <script>
-      // Simple product page logic
-      const flavorData = {
-        guava: { title: "Pink Guava", sub: "Tropical, silky, bright", desc: "Pink guava hits first with lush tropical fruit, then tight bubbles keep the finish clean.", img: "site-assets/can-guava-vertical.png", color: "#a8aa2b" },
-        watermelon: { title: "Watermelon", sub: "Juicy, crisp, cooling", desc: "Deep green snap, ripe red fruit, and a clean sparkling finish. The perfect reset.", img: "site-assets/can-watermelon-vertical.png", color: "#135c36" },
-        peach: { title: "Peach", sub: "Velvety, sunny, clean", desc: "A soft peach opening with a sharp sparkling edge, made for hot afternoons.", img: "site-assets/can-peach-vertical.png", color: "#bd2d45" },
-        pineapple: { title: "Pineapple", sub: "Golden, zesty, lively", desc: "Golden pineapple rides a lively sparkle with a bright, cold-club finish.", img: "site-assets/can-pineapple-vertical.png", color: "#d28420" }
-      };
-
-      const params = new URLSearchParams(window.location.search);
-      const flavor = params.get('flavor') || 'guava';
-      const data = flavorData[flavor];
-
-      if (data) {
-        document.getElementById('product-title').textContent = data.title;
-        document.getElementById('product-subtitle').textContent = data.sub;
-        document.getElementById('product-desc').textContent = data.desc;
-        document.getElementById('product-img').src = data.img;
-        document.getElementById('flavor').value = flavor;
-        document.documentElement.style.setProperty("--active", data.color);
-        document.getElementById('product-title').style.color = data.color;
-      }
-    </script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>
