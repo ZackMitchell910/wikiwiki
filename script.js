@@ -30,6 +30,10 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenu(false);
 });
 
+window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
+  if (event.matches) setMenu(false);
+});
+
 document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = new Date().getFullYear();
 });
@@ -39,10 +43,10 @@ const flavorData = {
     number: "01",
     name: "Pink Guava",
     title: "Pink<br>Guava",
-    subtitle: "Tropical · silky · bright",
-    description: "Pink guava lands first with lush tropical fruit, then lively bubbles keep the finish bright and clean.",
-    longDescription: "Juicy and aromatic without getting heavy. Pour it over ice, pair it with something spicy, or drink it straight from the can while the condensation does its thing.",
-    pairing: "Poke, tacos, and long afternoons.",
+    subtitle: "Sweet and tropical",
+    description: "Fragrant pink guava with a rounded sweetness and a gentle fizz.",
+    longDescription: "New to guava? Expect a mellow tropical flavor. It makes a lovely contrast to a spicy meal.",
+    pairing: "Tacos, poke, or spicy food.",
     image: "site-assets/can-guava-vertical.png",
     scene: "site-assets/can-guava-new.png",
     accent: "#c8d334",
@@ -51,10 +55,10 @@ const flavorData = {
     number: "02",
     name: "Watermelon",
     title: "Watermelon",
-    subtitle: "Juicy · crisp · cooling",
-    description: "Ripe watermelon flavor meets a cool, clean sparkle. Juicy at the start and remarkably easy on the finish.",
-    longDescription: "Fresh and straight to the point. This is the can for hot sidewalks, coolers packed to the lid, and any afternoon that could use a clean reset.",
-    pairing: "Spicy noodles, grilled food, and beach days.",
+    subtitle: "Light and refreshing",
+    description: "Familiar watermelon sweetness with a refreshing, bubbly finish.",
+    longDescription: "An easy pick for the barbecue cooler. Open one while the grill warms up and pass another to whoever’s cooking.",
+    pairing: "Grilled food, salty snacks, or spicy noodles.",
     image: "site-assets/can-watermelon-vertical.png",
     scene: "site-assets/can-watermelon-new.png",
     accent: "#176139",
@@ -63,10 +67,10 @@ const flavorData = {
     number: "03",
     name: "Peach",
     title: "Peach",
-    subtitle: "Velvety · sunny · clean",
-    description: "Soft, sun-ripe peach opens the sip before a sharp sparkle keeps everything light and bright.",
-    longDescription: "Round fruit flavor without the syrupy finish. It is smooth enough for brunch, crisp enough for the cooler, and excellent over a very full glass of ice.",
-    pairing: "Brunch, salty snacks, and golden hour.",
+    subtitle: "Soft, sweet peach",
+    description: "Soft peach flavor, mellow sweetness, and a little sparkle.",
+    longDescription: "Our gentler fruit flavor. Try it with a lazy breakfast or a plate of cheese and crackers.",
+    pairing: "Brunch, cheese, or salty snacks.",
     image: "site-assets/can-peach-vertical.png",
     scene: "site-assets/can-peach-new.png",
     accent: "#ed526b",
@@ -75,10 +79,10 @@ const flavorData = {
     number: "04",
     name: "Pineapple",
     title: "Pineapple",
-    subtitle: "Golden · zesty · lively",
-    description: "Golden pineapple rides a lively sparkle with a zesty edge and a bright, clean finish.",
-    longDescription: "Tropical, punchy, and built to stay refreshing. Crack one with lunch, add lime for an easy mocktail, or keep it simple and drink it very cold.",
-    pairing: "Tacos, grilled fish, and a squeeze of lime.",
+    subtitle: "Sweet with a little tartness",
+    description: "Sweet pineapple with a tangy edge that comes through in every sip.",
+    longDescription: "A good match for smoky, grilled food. Add a squeeze of lime if you like a little extra tartness.",
+    pairing: "Grilled fish, tacos, or a squeeze of lime.",
     image: "site-assets/can-pineapple-vertical.png",
     scene: "site-assets/can-pineapple-new.png",
     accent: "#efa02d",
@@ -96,6 +100,7 @@ function hydrateProductPage() {
   const requestedFlavor = new URLSearchParams(window.location.search).get("flavor") || "guava";
   const flavorKey = Object.hasOwn(flavorData, requestedFlavor) ? requestedFlavor : "guava";
   const flavor = flavorData[flavorKey];
+  const checkout = window.WIKIWIKI_CHECKOUT?.[flavorKey];
   const productImage = document.querySelector("#product-img");
   const productScene = document.querySelector("#product-scene");
 
@@ -108,15 +113,32 @@ function hydrateProductPage() {
   document.querySelector("#product-pairing").textContent = flavor.pairing;
   document.querySelector("#product-eyebrow").textContent = `Flavor no. ${flavor.number}`;
   document.querySelector("[data-product-count]").textContent = `Flavor ${flavor.number} / 04`;
-  document.querySelector("#selected-flavor").value = flavorKey;
 
   productImage.src = flavor.image;
   productImage.alt = `A chilled Wikiwiki ${flavor.name} can.`;
   productScene.src = flavor.scene;
   productScene.alt = `Wikiwiki ${flavor.name} can with fresh fruit and ice.`;
 
+  // Activate ordering only for a configured, public Square checkout URL.
+  if (checkout?.url) {
+    try {
+      const url = new URL(checkout.url);
+      const squareHost = url.hostname === "square.link" || url.hostname === "checkout.square.site";
+      if (url.protocol === "https:" && squareHost && !url.username && !url.password) {
+        const link = document.querySelector("[data-checkout-link]");
+        link.href = url.href;
+        link.textContent = checkout.label || `Order ${flavor.name}`;
+        document.querySelector("[data-checkout-details]").textContent = checkout.details || "Choose your quantity and complete your order with Square.";
+        document.querySelector("[data-online-purchase]").hidden = false;
+        document.querySelector("[data-online-status]").hidden = true;
+      }
+    } catch {
+      // A missing or malformed link leaves the in-store option available.
+    }
+  }
+
   document.title = `${flavor.name} Sparkling Juice | Wikiwiki`;
-  setMeta('meta[name="description"]', "content", `${flavor.name} Wikiwiki sparkling juice. Real fruit flavor, bright bubbles, and a clean finish.`);
+  setMeta('meta[name="description"]', "content", `${flavor.name} Wikiwiki sparkling juice. Available at select 7-Eleven stores from Salt Lake City to Lehi, Utah.`);
   setMeta('meta[property="og:title"]', "content", `${flavor.name} Sparkling Juice | Wikiwiki`);
   setMeta('meta[property="og:description"]', "content", flavor.description);
   setMeta('meta[property="og:image"]', "content", `https://wikiwikijuice.com/${flavor.scene}`);
@@ -132,21 +154,6 @@ function hydrateProductPage() {
 }
 
 hydrateProductPage();
-
-document.querySelectorAll("[data-signup]").forEach((form) => {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const message = form.querySelector("[data-form-message]");
-    const submit = form.querySelector('button[type="submit"]');
-    const email = new FormData(form).get("email");
-
-    if (!email) return;
-    submit.disabled = true;
-    message.textContent = "Thanks — this preview is ready to connect to your email platform.";
-    form.reset();
-    submit.disabled = false;
-  });
-});
 
 const revealItems = document.querySelectorAll("[data-reveal]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

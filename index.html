@@ -4,28 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fffaf0">
-    <meta name="description" content="Wikiwiki is sparkling juice made with real fruit and bright bubbles, available in Pink Guava, Watermelon, Peach, and Pineapple.">
-    <meta property="og:title" content="Wikiwiki Sparkling Juice — Tastes like the fruit">
-    <meta property="og:description" content="Four tropical flavors. Real juice. Bright bubbles. Meet the Wikiwiki lineup.">
+    <meta name="description" content="Wikiwiki sparkling juice in Pink Guava, Watermelon, Peach, and Pineapple. Available at select 7-Eleven stores from Salt Lake City to Lehi, Utah.">
+    <meta property="og:title" content="Wikiwiki Sparkling Juice | Find Us in Utah">
+    <meta property="og:description" content="Four fruit flavors, lightly sparkling. Find Wikiwiki at select 7-Eleven stores from Salt Lake City to Lehi.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://wikiwikijuice.com/site-assets/hero-new.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wikiwiki Sparkling Juice — Tastes like the fruit">
-    <meta name="twitter:description" content="Four tropical flavors. Real juice. Bright bubbles. Meet the Wikiwiki lineup.">
+    <meta name="twitter:title" content="Wikiwiki Sparkling Juice | Find Us in Utah">
+    <meta name="twitter:description" content="Four fruit flavors, lightly sparkling. Find Wikiwiki at select 7-Eleven stores from Salt Lake City to Lehi.">
     <meta name="twitter:image" content="https://wikiwikijuice.com/site-assets/hero-new.png">
-    <title>Wikiwiki Sparkling Juice — Tastes Like the Fruit</title>
+    <title>Wikiwiki Sparkling Juice | Find Us in Utah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
     <link rel="preload" href="site-assets/hero-new.png" as="image">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="styles.css?v=6">
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="announcement" role="note">
-      <p><span>Now pouring</span> Four tropical flavors · Real juice · Bright bubbles</p>
+      <p><a href="#find-us">Now at select 7-Eleven stores · Salt Lake City to Lehi</a></p>
     </div>
 
     <header class="site-header" data-header>
@@ -40,8 +41,8 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
         <a href="#flavors">Flavors</a>
         <a href="#why">Why Wikiwiki</a>
-        <a href="#story">Our story</a>
-        <a class="nav-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
+        <a href="#story">About us</a>
+        <a class="nav-cta" href="#find-us">Find Wikiwiki <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -50,16 +51,15 @@
         <div class="hero-image" aria-hidden="true"><img src="site-assets/hero-new.png" alt=""></div>
         <div class="hero-content shell" data-reveal>
           <p class="eyebrow">Hawaiian-inspired sparkling juice</p>
-          <h1 id="hero-title">Tastes like<br>the fruit.</h1>
-          <p class="hero-copy">Real fruit juice with a lively sparkle. Four bright flavors made for beach days, cookouts, and the first cold crack after a long one.</p>
+          <h1 id="hero-title">Wikiwiki</h1>
+          <p class="hero-copy">Real fruit juice with a crisp sparkle. Grab your favorite for lunch, a road trip, or an afternoon outside.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#flavors">Meet the flavors <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#early-access">Get launch updates <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="#find-us">Find Wikiwiki <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#flavors">Explore the flavors <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="hero-facts" aria-label="Wikiwiki highlights">
-            <li><strong>04</strong><span>Tropical flavors</span></li>
+            <li><strong>04</strong><span>Fruit flavors</span></li>
             <li><strong>330</strong><span>ml slim cans</span></li>
-            <li><strong>01</strong><span>Easy choice</span></li>
           </ul>
         </div>
         <p class="hero-stamp" aria-hidden="true">Best served<br>ice cold</p>
@@ -67,7 +67,7 @@
 
       <div class="word-ribbon" aria-hidden="true">
         <div class="word-ribbon-track">
-          <span>Fruit forward</span><i>✦</i><span>Fine fizz</span><i>✦</i><span>Serve cold</span><i>✦</i><span>Fruit forward</span><i>✦</i><span>Fine fizz</span><i>✦</i><span>Serve cold</span><i>✦</i>
+          <span>Pink Guava</span><i>✦</i><span>Watermelon</span><i>✦</i><span>Peach</span><i>✦</i><span>Pineapple</span><i>✦</i><span>Pink Guava</span><i>✦</i><span>Watermelon</span><i>✦</i><span>Peach</span><i>✦</i><span>Pineapple</span><i>✦</i>
         </div>
       </div>
 
@@ -75,51 +75,80 @@
         <div class="shell">
           <div class="section-intro" data-reveal>
             <p class="eyebrow">The flavor lineup</p>
-            <h2 id="flavors-title">Pick your pour.</h2>
-            <p>Bright fruit up front. Clean bubbles on the finish. No mystery-flavor energy.</p>
+            <h2 id="flavors-title">Four flavors.</h2>
+            <p>Start with a favorite, or try something new.</p>
           </div>
           <div class="flavor-grid" role="list">
             <article class="flavor-card flavor-guava" role="listitem" data-reveal>
               <a class="flavor-visual" href="product.html?flavor=guava" aria-label="View Pink Guava">
                 <span class="flavor-number">01</span><img src="site-assets/can-guava-vertical.png" alt="A chilled Wikiwiki Pink Guava can." loading="lazy"><span class="flavor-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flavor-card-copy"><div><h3>Pink Guava</h3><p>Tropical · silky · bright</p></div><a href="product.html?flavor=guava">Meet guava</a></div>
+              <div class="flavor-card-copy"><div><h3>Pink Guava</h3><p>Sweet and tropical</p></div><a href="product.html?flavor=guava">View flavor</a></div>
             </article>
             <article class="flavor-card flavor-watermelon" role="listitem" data-reveal>
               <a class="flavor-visual" href="product.html?flavor=watermelon" aria-label="View Watermelon">
                 <span class="flavor-number">02</span><img src="site-assets/can-watermelon-vertical.png" alt="A chilled Wikiwiki Watermelon can." loading="lazy"><span class="flavor-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flavor-card-copy"><div><h3>Watermelon</h3><p>Juicy · crisp · cooling</p></div><a href="product.html?flavor=watermelon">Meet watermelon</a></div>
+              <div class="flavor-card-copy"><div><h3>Watermelon</h3><p>Light and refreshing</p></div><a href="product.html?flavor=watermelon">View flavor</a></div>
             </article>
             <article class="flavor-card flavor-peach" role="listitem" data-reveal>
               <a class="flavor-visual" href="product.html?flavor=peach" aria-label="View Peach">
                 <span class="flavor-number">03</span><img src="site-assets/can-peach-vertical.png" alt="A chilled Wikiwiki Peach can." loading="lazy"><span class="flavor-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flavor-card-copy"><div><h3>Peach</h3><p>Velvety · sunny · clean</p></div><a href="product.html?flavor=peach">Meet peach</a></div>
+              <div class="flavor-card-copy"><div><h3>Peach</h3><p>Soft, sweet peach</p></div><a href="product.html?flavor=peach">View flavor</a></div>
             </article>
             <article class="flavor-card flavor-pineapple" role="listitem" data-reveal>
               <a class="flavor-visual" href="product.html?flavor=pineapple" aria-label="View Pineapple">
                 <span class="flavor-number">04</span><img src="site-assets/can-pineapple-vertical.png" alt="A chilled Wikiwiki Pineapple can." loading="lazy"><span class="flavor-arrow" aria-hidden="true">↗</span>
               </a>
-              <div class="flavor-card-copy"><div><h3>Pineapple</h3><p>Golden · zesty · lively</p></div><a href="product.html?flavor=pineapple">Meet pineapple</a></div>
+              <div class="flavor-card-copy"><div><h3>Pineapple</h3><p>Sweet with a little tartness</p></div><a href="product.html?flavor=pineapple">View flavor</a></div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="store-locator section" id="find-us" aria-labelledby="locator-title">
+        <div class="shell">
+          <div class="locator-heading">
+            <div><p class="eyebrow">Available in Utah</p><h2 id="locator-title">Find Wikiwiki.</h2></div>
+            <p>Look for Wikiwiki in the drinks cooler at participating 7-Eleven stores. Flavors and availability vary by location.</p>
+          </div>
+          <div class="locator-layout">
+            <div class="locator-sidebar">
+              <div class="retailer-heading"><span class="retailer-label">Stockist</span><h3>7-Eleven</h3><p>Salt Lake City to Lehi, Utah</p></div>
+              <div class="store-tools" data-store-tools hidden>
+                <label for="store-search">City, ZIP code, or address</label>
+                <input id="store-search" type="search" placeholder="Search locations" autocomplete="off" data-store-search>
+              </div>
+              <p class="preview-notice" data-preview-notice><strong>Map preview</strong> These eight pins are sample locations, not confirmed stockists. Please check with your local store before making a trip.</p>
+              <p class="store-status" data-store-status role="status">8 sample locations</p>
+              <ul class="store-list" data-store-list aria-label="Wikiwiki stockists"></ul>
+              <a class="text-link retailer-link" href="https://www.7-eleven.com/locator" target="_blank" rel="noopener noreferrer">7-Eleven store directory <span aria-hidden="true">↗</span></a>
+              <p class="directory-note">The directory lists all 7-Eleven stores, including stores that may not carry Wikiwiki.</p>
+            </div>
+            <div class="locator-map-wrap">
+              <div id="store-map" class="store-map" aria-label="Map of the Salt Lake City to Lehi area" aria-describedby="map-caption"><p class="map-loading">Loading map…</p></div>
+              <p class="map-caption" id="map-caption" data-map-caption>Map preview · Sample locations only</p>
+              <p class="map-error" data-map-error role="status" hidden>The map is unavailable right now. You can still use the store directory.</p>
+            </div>
+          </div>
+          <noscript><p>The interactive map needs JavaScript. Use the 7-Eleven directory above to contact a store about availability.</p></noscript>
         </div>
       </section>
 
       <section class="why section" id="why" aria-labelledby="why-title">
         <div class="why-media" data-reveal>
           <img src="site-assets/campaign-pour.jpg" alt="Pink sparkling juice poured over ice with tropical fruit." loading="lazy">
-          <p class="image-note">Crack · Pour · Stay awhile</p>
+          <p class="image-note">Pink Guava, over ice</p>
         </div>
         <div class="why-copy" data-reveal>
           <p class="eyebrow">Why Wikiwiki</p>
-          <h2 id="why-title">The drink that should’ve existed in the middle.</h2>
-          <p class="why-lede">Soda can be too much. Sparkling water can taste like a distant memory of fruit. Wikiwiki brings real juice and a bright, easy fizz together in one sharp can.</p>
+          <h2 id="why-title">Let’s talk taste.</h2>
+          <p class="why-lede">Mellow peach or tangy pineapple? Each can has its own character. The fun part is finding yours.</p>
           <dl class="why-list">
-            <div><dt>Real fruit juice</dt><dd>Fruit-forward flavor you can actually name.</dd></div>
-            <div><dt>Lightly sparkling</dt><dd>Lively bubbles without a heavy finish.</dd></div>
-            <div><dt>No artificial flavors</dt><dd>A short, straightforward story inside the can.</dd></div>
+            <div><dt>Something tropical</dt><dd>Pink Guava is fragrant and sweet; Pineapple has a little more tang.</dd></div>
+            <div><dt>Something familiar</dt><dd>Try the mellow sweetness of Peach or refreshing Watermelon.</dd></div>
+            <div><dt>With a meal</dt><dd>A fruity sip alongside spicy tacos or something fresh off the grill.</dd></div>
           </dl>
         </div>
       </section>
@@ -127,36 +156,24 @@
       <section class="story section" id="story" aria-labelledby="story-title">
         <div class="story-photo" data-reveal><img src="site-assets/campaign-ice-hero.jpg" alt="Tropical fruit splashing through ice and water." loading="lazy"></div>
         <div class="story-copy shell-narrow" data-reveal>
-          <p class="eyebrow">A little island in every can</p>
-          <h2 id="story-title">Made for the moment the day finally slows down.</h2>
-          <p>Wikiwiki is a Hawaiian-inspired sparkling juice built around a simple idea: the fruit on the can should be the flavor in the glass. Bright, unfussy, and always better cold.</p>
-          <a class="button button-light" href="#early-access">Save me a cold one <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">About us</p>
+          <h2 id="story-title">Hawaiian-inspired.<br>Now in Utah.</h2>
+          <p>Seeing Wikiwiki on shelves here means a lot to us. To everyone who’s picked up a can, shared one with a friend, or asked their local store to carry it: thank you. We’re glad you’re here.</p>
+          <a class="button button-light" href="#find-us">Find a store <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <section class="early-access section" id="early-access" aria-labelledby="access-title">
-        <div class="access-card shell" data-reveal>
-          <div class="access-copy">
-            <p class="eyebrow">First crack</p>
-            <h2 id="access-title">Be first in line for the next drop.</h2>
-            <p>Launch notes, restocks, and new flavors. Short, useful, and never fizzy spam.</p>
-          </div>
-          <form class="signup-form" data-signup>
-            <label for="email">Email address</label>
-            <div class="email-row"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button button-dark" type="submit">Get early access <span aria-hidden="true">↗</span></button></div>
-            <label class="consent-row"><input name="consent" type="checkbox" required><span>I’m happy to get occasional launch and restock emails.</span></label>
-            <p class="form-message" data-form-message role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-brand"><img src="vinyl-kit/assets/wikiwiki-mark.svg" alt="" width="45" height="72"><p>Wikiwiki</p></div>
-      <p class="footer-line">Real juice. Real fruit. Fine fizz.</p>
-      <nav aria-label="Footer navigation"><a href="#flavors">Flavors</a><a href="#why">Why Wikiwiki</a><a href="#early-access">Early access</a><a href="#top">Back to top ↑</a></nav>
+      <p class="footer-line">Sparkling juice.</p>
+      <nav aria-label="Footer navigation"><a href="#flavors">Flavors</a><a href="#why">Why Wikiwiki</a><a href="#find-us">Find Wikiwiki</a><a href="#top">Back to top ↑</a></nav>
       <p class="copyright">© <span data-year></span> Wikiwiki Sparkling Juice Beverage.</p>
     </footer>
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=7"></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="stores.js?v=6"></script>
+    <script defer src="store-locator.js?v=6"></script>
   </body>
 </html>
